@@ -164,7 +164,7 @@ footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;colo
 </div>
 </main>
 
-<footer>GlowCare · Prototype with sample product data. Not a medical service.</footer>
+<footer>GlowCare · Prototype with sample product data. Not a medical service.<span id="staticNote" hidden> · Static GitHub Pages preview: checkout and QR need the Django backend.</span></footer>
 
 <aside id="drawer" aria-label="Cart">
 <div class="pr" style="margin:0"><h3 id="drawerTitle">Your cart</h3><button class="icon" id="closeCart">Close</button></div>
@@ -212,8 +212,10 @@ const CATS=['Cleansers','Moisturizers','Sunscreens','Serums','Face Masks','Welln
 const OPT={age:['Under 20','20–29','30–39','40+'],type:['Oily','Dry','Combination','Normal','Sensitive'],concern:['Acne','Pigmentation','Dryness','Uneven skin tone','Dullness'],cat:['Any',...CATS],budget:['Under $25','$25–40','Any budget'],pref:['Fragrance-free','Vegan']};
 const BUD={'Under $25':25,'$25–40':40,'Any budget':1e9};
 const $=s=>document.querySelector(s);
+const staticPreview=location.hostname.endsWith('github.io');
 let cart={},wish=new Set(),prof=null,lastOrder=null;
 try{cart=JSON.parse(localStorage.getItem('gc-cart')||'{}');wish=new Set(JSON.parse(localStorage.getItem('gc-wish')||'[]'));prof=JSON.parse(localStorage.getItem('gc-prof')||'null')}catch(e){}
+if(staticPreview)$('#staticNote').hidden=false;
 const save=()=>{try{localStorage.setItem('gc-cart',JSON.stringify(cart));localStorage.setItem('gc-wish',JSON.stringify([...wish]));localStorage.setItem('gc-prof',JSON.stringify(prof))}catch(e){}};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
 const productImages={
@@ -280,6 +282,7 @@ function showCartContents(){ $('#drawerTitle').textContent='Your cart';$('#items
 function beginDemoPayment(){
 const entries=Object.entries(cart);
 if(!entries.length)return;
+if(staticPreview){toast('Demo checkout needs the Django backend. No order was placed.');return}
 const total=entries.reduce((sum,[id,quantity])=>sum+P.find(p=>p.id==id).p*quantity,0);
 const bytes=crypto.getRandomValues(new Uint8Array(4));
 const reference='GC-DEMO-'+[...bytes].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();

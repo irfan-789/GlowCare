@@ -24,6 +24,10 @@ python manage.py runserver       # API at http://127.0.0.1:8000/api/
 ```
 Open http://127.0.0.1:8000/ to view the storefront (Django serves the page and its product images). Static report chart: `python -m ml.plots`.
 
+## GitHub Pages preview
+
+The static storefront is published at https://irfan-789.github.io/GlowCare/. The preview includes the product images and browser-based shopping experience. Checkout and its demo QR require the Django backend, so they are not available on GitHub Pages.
+
 PostgreSQL: change `DATABASES` in `config/settings.py` to the postgresql engine and install `psycopg[binary]`.
 
 ## API
