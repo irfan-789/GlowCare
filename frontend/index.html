@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>GlowCare</title>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--ivory:#FBF9FF;--beige:#EEE8F5;--sage:#B9A6D8;--forest:#514267;--char:#2C2633;--white:#fff;--bg:var(--ivory);--card:var(--white);--text:var(--char);--muted:#665F70;--line:#E1D9E9;--btn:var(--forest);--btntext:#fff;--accent:#7655B5;--hero-a:#F1EAFC;--hero-b:#FCEBF1;--tile-1:#F0E8FB;--tile-2:#E4F3EE;--tile-3:#FFF0DD;--tile-4:#FCE8EC;--tile-5:#E7EDFB;--tile-6:#F4E9DE;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#201C25;--card:#2A2531;--text:#F3EDF7;--muted:#C2B9CC;--line:#463D50;--btn:var(--sage);--btntext:#2C2633;--beige:#352E3F;--forest:#C8B2EB;--accent:#C8B2EB;--hero-a:#292433;--hero-b:#35272F;--tile-1:#332A40;--tile-2:#253B34;--tile-3:#40382A;--tile-4:#402B34;--tile-5:#293449;--tile-6:#3D3027}}
+:root[data-theme="dark"]{--bg:#201C25;--card:#2A2531;--text:#F3EDF7;--muted:#C2B9CC;--line:#463D50;--btn:var(--sage);--btntext:#2C2633;--beige:#352E3F;--forest:#C8B2EB;--accent:#C8B2EB;--hero-a:#292433;--hero-b:#35272F;--tile-1:#332A40;--tile-2:#253B34;--tile-3:#40382A;--tile-4:#402B34;--tile-5:#293449;--tile-6:#3D3027}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 3% 3%,rgba(185,166,216,.16),transparent 30%),var(--bg);color:var(--text);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:'Newsreader',Georgia,serif;font-weight:400;line-height:1.15;margin:0}
+h1{font-size:clamp(2.4rem,7vw,4.4rem)}h2{font-size:clamp(1.7rem,4vw,2.4rem)}h3{font-size:1.2rem}
+a{color:inherit}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:2px solid var(--sage);outline-offset:2px}
+header{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(16px);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.bar{display:flex;align-items:center;gap:18px;max-width:1200px;margin:auto;padding:14px 24px}
+.logo{font-family:'Newsreader',serif;font-size:1.65rem;font-weight:500;text-decoration:none;margin-right:auto;color:var(--forest);letter-spacing:-.04em}
+.logo:before{content:"✦";font-family:system-ui,sans-serif;color:var(--accent);font-size:1.05rem;margin-right:8px;vertical-align:3px}
+nav{display:flex;gap:18px;overflow-x:auto}
+nav a{text-decoration:none;color:var(--muted);font-size:.95rem;white-space:nowrap;padding:6px 0;border-bottom:2px solid transparent;transition:color .18s,border-color .18s}
+nav a.on{color:var(--accent);border-color:var(--accent)}
+.icon{background:var(--card);border:1px solid var(--line);color:var(--text);border-radius:999px;padding:8px 16px;transition:transform .18s,box-shadow .18s}
+.icon:hover{transform:translateY(-2px);box-shadow:0 6px 16px rgba(81,66,103,.12)}
+main{max-width:1200px;margin:auto;padding:0 24px 72px}
+.view{display:none}.view.on{display:block}
+.hero{display:grid;gap:28px;padding:clamp(24px,4vw,48px);align-items:center;margin:30px 0 46px;border:1px solid var(--line);border-radius:32px;background:linear-gradient(120deg,var(--hero-a),var(--card) 48%,var(--hero-b));box-shadow:0 18px 48px rgba(81,66,103,.09);overflow:hidden}
+@media(min-width:800px){.hero{grid-template-columns:1.08fr .92fr;gap:42px}}
+.hero-copy{padding:4px 0}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;color:var(--accent);font-size:.76rem;font-weight:600;letter-spacing:.13em;text-transform:uppercase}
+.eyebrow:before{content:"";width:22px;height:2px;background:currentColor;border-radius:2px}
+.hero h1{max-width:12ch;margin-top:16px;letter-spacing:-.035em}
+.headline-accent{color:var(--accent);font-style:italic}
+.hero p{color:var(--muted);font-size:1.08rem;max-width:44ch;margin:18px 0 0}
+.hero-highlights{display:flex;gap:20px;flex-wrap:wrap;margin-top:24px;color:var(--muted);font-size:.86rem}
+.hero-highlights span{display:inline-flex;align-items:center;gap:7px}
+.hero-highlights b{color:var(--accent);font-size:1rem}
+.art{aspect-ratio:1;border-radius:26px;background:linear-gradient(140deg,var(--tile-1),var(--tile-4));position:relative;overflow:hidden;box-shadow:0 14px 34px rgba(81,66,103,.13)}
+.art img{display:block;width:100%;height:100%;object-fit:contain}
+.row{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}
+.btn{background:var(--btn);color:var(--btntext);border:0;border-radius:999px;padding:12px 24px;text-decoration:none;font-weight:600;display:inline-block;box-shadow:0 6px 14px rgba(81,66,103,.15);transition:transform .18s,box-shadow .18s,opacity .18s}
+.btn.alt{background:transparent;color:var(--text);border:1px solid var(--text)}
+.btn:hover{opacity:.94;transform:translateY(-2px);box-shadow:0 10px 20px rgba(81,66,103,.2)}
+section{padding:42px 0}
+.section-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.section-heading h2{margin-top:6px}
+.section-heading p{margin:0;color:var(--muted);max-width:42ch}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));margin-top:22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:16px;box-shadow:0 5px 18px rgba(48,38,41,.055);transition:transform .2s,box-shadow .2s,border-color .2s}
+.card:hover{transform:translateY(-5px);box-shadow:0 16px 32px rgba(81,66,103,.13);border-color:var(--sage)}
+.cat{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:142px;cursor:pointer;text-align:left;color:var(--text);position:relative;overflow:hidden}
+.cat:nth-child(6n+1){--tile:var(--tile-1)}.cat:nth-child(6n+2){--tile:var(--tile-2)}.cat:nth-child(6n+3){--tile:var(--tile-3)}.cat:nth-child(6n+4){--tile:var(--tile-4)}.cat:nth-child(6n+5){--tile:var(--tile-5)}.cat:nth-child(6n){--tile:var(--tile-6)}
+.cat{background:linear-gradient(135deg,var(--tile),var(--card))}
+.cat:hover{transform:translateY(-4px)}
+.cat-copy{min-width:0;position:relative;z-index:1}
+.cat h3{font-size:1.15rem}
+.cat span{display:block;color:var(--muted);font-size:.85rem;margin-top:4px}
+.cat img{width:98px;height:106px;flex:0 0 98px;object-fit:cover;border-radius:15px;box-shadow:0 7px 18px rgba(48,38,41,.12)}
+.cat-arrow{position:absolute;right:10px;top:9px;color:var(--accent);font-size:1rem;font-weight:600}
+.product-image{aspect-ratio:1;border-radius:16px;display:grid;place-items:center;margin-bottom:14px;background:var(--beige);overflow:hidden}
+.product-image img{display:block;width:100%;height:100%;object-fit:cover}
+.meta{color:var(--muted);font-size:.88rem}
+.price{font-weight:600;color:var(--accent)}
+.pr{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px}
+.why{background:var(--beige);border-radius:12px;padding:10px 12px;font-size:.88rem;margin-top:10px}
+.heart{background:none;border:0;font-size:1.2rem;color:var(--text)}
+.filters{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+input,select{font:inherit;padding:10px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--text);min-width:0}
+.steps{display:grid;gap:16px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));counter-reset:s;padding:0;list-style:none;margin-top:20px}
+.steps li{counter-increment:s;background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px;box-shadow:0 5px 16px rgba(81,66,103,.06)}.steps li:before{content:counter(s);display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:linear-gradient(135deg,var(--sage),var(--hero-b));color:var(--forest);font-weight:600;margin-bottom:12px}
+fieldset{border:0;padding:0;margin:0 0 22px}
+legend{font-family:'Newsreader',serif;font-size:1.2rem;margin-bottom:8px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips label{border:1px solid var(--line);border-radius:999px;padding:7px 16px;cursor:pointer;background:var(--card);transition:background .18s,border-color .18s,transform .18s}
+.chips label:hover{border-color:var(--accent);transform:translateY(-1px)}
+.chips input{position:absolute;opacity:0;pointer-events:none}
+.chips label:has(input:checked){background:var(--btn);color:var(--btntext);border-color:var(--btn)}
+.chips label:has(input:focus-visible){outline:2px solid var(--sage)}
+.err{color:#b0432f;font-size:.9rem;min-height:1.3em}
+.note{font-size:.85rem;color:var(--muted);border-left:3px solid var(--sage);padding-left:12px;margin:18px 0}
+#drawer{position:fixed;inset:0 0 0 auto;width:min(380px,100%);background:var(--bg);border-left:1px solid var(--line);z-index:40;transform:translateX(100%);transition:transform .25s;padding:calc(20px + env(safe-area-inset-top,0px)) 20px calc(20px + env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;gap:12px}
+#drawer.open{transform:none}
+#items{flex:1;overflow:auto}
+#cartSummary{display:grid;gap:12px}
+#paymentStep{padding:10px 0}
+#paymentStep[hidden],#paymentQr[hidden]{display:none}
+#paymentQr{display:block;width:min(240px,100%);height:auto;margin:14px auto;padding:8px;border:1px solid var(--line);border-radius:16px;background:#fff}
+.payment-actions{display:grid;gap:8px}
+.li{display:flex;justify-content:space-between;gap:8px;padding:10px 0;border-bottom:1px solid var(--line);align-items:center}
+.li button{border:1px solid var(--line);background:none;color:var(--text);border-radius:8px;width:28px;height:28px}
+.empty-cart{padding:10px 0}
+.cart-suggestions{display:grid;gap:12px;margin-top:16px}
+.cart-suggestion{display:flex;align-items:center;gap:12px;border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--card)}
+.cart-suggestion-image{flex:0 0 60px;width:60px;height:60px;border-radius:12px;background:var(--beige);display:grid;place-items:center;overflow:hidden}
+.cart-suggestion-image img{display:block;width:100%;height:100%;object-fit:cover}
+.cart-suggestion-info{min-width:0;flex:1}
+.cart-suggestion-info strong{display:block;font-size:.88rem;line-height:1.3}
+.cart-suggestion-info .meta{font-size:.78rem}
+.cart-suggestion .btn{font-size:.8rem;padding:7px 11px;white-space:nowrap}
+#toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--forest);color:#fff;padding:10px 20px;border-radius:999px;opacity:0;transition:opacity .2s;z-index:50;pointer-events:none}
+#toast.show{opacity:1}
+footer{border-top:1px solid var(--line);padding:28px 20px;text-align:center;color:var(--muted);font-size:.9rem}
+.empty{color:var(--muted);padding:30px 0}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media(max-width:760px){.bar{flex-wrap:wrap;gap:8px 14px;padding:12px 18px}nav{order:3;flex:0 0 100%;justify-content:space-between;gap:10px;padding-top:8px;border-top:1px solid var(--line)}nav a{font-size:.84rem}.hero{padding:24px;border-radius:24px;margin:18px 0 30px}.hero h1{font-size:clamp(2.6rem,11vw,3.6rem)}.hero-highlights{gap:12px}.hero-highlights span{font-size:.8rem}main{padding-left:16px;padding-right:16px}.section-heading{align-items:flex-start}}
+</style>
+</head>
+<body>
+<header><div class="bar">
+<a class="logo" href="#home">GlowCare</a>
+<nav aria-label="Main"><a href="#home">Home</a><a href="#shop">Shop</a><a href="#analysis">Skin analysis</a><a href="#recs">Recommendations</a></nav>
+<button class="icon" id="wishBtn" aria-label="Wishlist">♡ <span id="wc">0</span></button>
+<button class="icon" id="cartBtn" aria-label="Open cart">Cart <span id="cc">0</span></button>
+</div></header>
+
+<main>
+<div class="view" id="v-home">
+<div class="hero">
+<div class="hero-copy"><span class="eyebrow">GlowCare · Skincare made personal</span><h1>Discover the beauty of <span class="headline-accent">healthy skin.</span></h1>
+<p>Build a simple routine with skincare picked for your skin type, concerns and budget.</p>
+<div class="row"><a class="btn" href="#analysis">Discover your skin type</a><a class="btn alt" href="#shop">Explore products</a></div>
+<div class="hero-highlights"><span><b>12</b> curated products</span><span><b>6</b> quick questions</span><span><b>✦</b> tailored matches</span></div></div>
+<div class="art"><img src="/static/images/vitamin_c_serum.svg" alt="Vitamin C Serum" width="600" height="600" fetchpriority="high"></div>
+</div>
+<section><div class="section-heading"><div><span class="eyebrow">Find your favourites</span><h2>Shop by category</h2></div><p>Explore colorful essentials and discover the products that fit your daily routine.</p></div><div class="grid category-grid" id="cats"></div></section>
+<section><div class="section-heading"><div><span class="eyebrow">Top picks</span><h2>Best sellers</h2></div><p>Explore the most popular products in the GlowCare collection.</p></div><div class="grid" id="best"></div></section>
+<section class="new-arrivals"><div class="section-heading"><div><span class="eyebrow">Just added</span><h2>New arrivals</h2></div><p>Fresh picks to bring a little more care to your daily routine.</p></div><div class="grid" id="newArrivals"></div></section>
+<section><h2>How it works</h2>
+<ol class="steps"><li><h3>Complete your skin profile</h3><p class="meta">Six quick questions.</p></li><li><h3>We score every product</h3><p class="meta">Rules match skin type, concerns, budget and ratings.</p></li><li><h3>Review your matches</h3><p class="meta">Each one shows why it was picked.</p></li><li><h3>Add to cart</h3><p class="meta">Retake the analysis any time.</p></li></ol></section>
+</div>
+
+<div class="view" id="v-shop">
+<section><h2>Shop</h2>
+<div class="filters">
+<input id="q" type="search" placeholder="Search products" aria-label="Search products">
+<select id="fc" aria-label="Category"></select>
+<select id="fs" aria-label="Sort"><option value="">Sort: featured</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option><option value="rate">Top rated</option></select>
+</div><div class="grid" id="shopGrid"></div></section>
+</div>
+
+<div class="view" id="v-analysis">
+<section><h2>Skin analysis</h2>
+<p class="meta">Answer the questions below to get a personalized profile.</p>
+<form id="qz" novalidate style="margin-top:22px">
+<fieldset><legend>Age group</legend><div class="chips" data-n="age"></div></fieldset>
+<fieldset><legend>Skin type</legend><div class="chips" data-n="type"></div></fieldset>
+<fieldset><legend>Skin concerns (choose any)</legend><div class="chips" data-n="concern" data-m="1"></div></fieldset>
+<fieldset><legend>Preferred category</legend><div class="chips" data-n="cat"></div></fieldset>
+<fieldset><legend>Budget per product</legend><div class="chips" data-n="budget"></div></fieldset>
+<fieldset><legend>Product preferences (choose any)</legend><div class="chips" data-n="pref" data-m="1"></div></fieldset>
+<div class="err" id="qerr" role="alert"></div>
+<button class="btn" type="submit">See my recommendations</button>
+</form>
+<p class="note">GlowCare gives general cosmetic suggestions only. It is not a medical diagnosis. See a dermatologist for persistent or painful skin conditions.</p></section>
+</div>
+
+<div class="view" id="v-recs">
+<section id="recOut"></section>
+</div>
+</main>
+
+<footer>GlowCare · Prototype with sample product data. Not a medical service.</footer>
+
+<aside id="drawer" aria-label="Cart">
+<div class="pr" style="margin:0"><h3 id="drawerTitle">Your cart</h3><button class="icon" id="closeCart">Close</button></div>
+<div id="items"></div>
+<div id="cartSummary">
+<div class="pr"><strong>Total</strong><strong id="total">$0</strong></div>
+<button class="btn" id="checkout">Place order</button>
+</div>
+<section id="paymentStep" aria-labelledby="paymentTitle" aria-live="polite" hidden>
+<h3 id="paymentTitle">Demo payment</h3>
+<p class="meta">Scan this QR to view your demo order details. It is not a payment request and will not charge you.</p>
+<p class="meta">UPI ID format example: <code>yourname@bank</code>. Example only; real UPI payments are not enabled.</p>
+<img id="paymentQr" alt="QR code for demo order" hidden>
+<p id="paymentAmount" class="price"></p>
+<p id="paymentReference" class="meta"></p>
+<p id="paymentError" class="err" role="alert" hidden>Could not generate the demo QR code. Please try again.</p>
+<div class="payment-actions">
+<button class="btn" id="completeDemo" disabled>Complete demo order</button>
+<button class="btn alt" id="cancelPayment">Back to cart</button>
+</div>
+</section>
+</aside>
+<div id="toast" role="status"></div>
+
+<script>
+const P=[
+{id:1,n:'Gentle Gel Cleanser',c:'Cleansers',p:18,r:4.6,t:['Oily','Combination','Normal'],k:['Acne'],f:['Fragrance-free'],s:812},
+{id:2,n:'Cream Cleanser',c:'Cleansers',p:20,r:4.5,t:['Dry','Sensitive'],k:['Dryness'],f:['Fragrance-free','Vegan'],s:540},
+{id:3,n:'Barrier Moisturizer',c:'Moisturizers',p:34,r:4.8,t:['Dry','Sensitive','Normal'],k:['Dryness'],f:['Fragrance-free','Vegan'],s:960},
+{id:4,n:'Oil-Free Gel Moisturizer',c:'Moisturizers',p:29,r:4.4,t:['Oily','Combination'],k:['Acne','Dullness'],f:['Vegan'],s:610},
+{id:5,n:'Daily Mineral SPF 50',c:'Sunscreens',p:26,r:4.7,t:['Sensitive','Dry','Normal'],k:['Pigmentation','Uneven skin tone'],f:['Fragrance-free'],s:1020},
+{id:6,n:'Sheer Fluid SPF 40',c:'Sunscreens',p:24,r:4.3,t:['Oily','Combination'],k:['Pigmentation'],f:['Vegan'],s:700},
+{id:7,n:'Vitamin C Serum',c:'Serums',p:48,r:4.6,t:['Normal','Combination','Dry'],k:['Dullness','Uneven skin tone','Pigmentation'],f:['Vegan'],s:880},
+{id:8,n:'Niacinamide Serum',c:'Serums',p:32,r:4.5,t:['Oily','Combination','Normal'],k:['Acne','Uneven skin tone'],f:['Fragrance-free','Vegan'],s:930},
+{id:9,n:'Hyaluronic Serum',c:'Serums',p:38,r:4.7,t:['Dry','Sensitive','Normal'],k:['Dryness','Dullness'],f:['Fragrance-free','Vegan'],s:760},
+{id:10,n:'Clay Purifying Mask',c:'Face Masks',p:28,r:4.2,t:['Oily','Combination'],k:['Acne'],f:['Vegan'],s:420},
+{id:11,n:'Overnight Hydration Mask',c:'Face Masks',p:36,r:4.6,t:['Dry','Normal','Sensitive'],k:['Dryness','Dullness'],f:['Fragrance-free'],s:480},
+{id:12,n:'Calming Face Mist',c:'Wellness Products',p:22,r:4.3,t:['Sensitive','Dry','Normal'],k:['Dryness'],f:['Vegan','Fragrance-free'],s:390},
+{id:13,n:'Daily Hydrating Toner',c:'Wellness Products',p:24,r:4.5,t:['Dry','Sensitive','Normal'],k:['Dryness','Dullness'],f:['Fragrance-free','Vegan'],s:620},
+{id:14,n:'Peptide Eye Cream',c:'Moisturizers',p:42,r:4.6,t:['Dry','Sensitive','Normal'],k:['Dryness'],f:['Fragrance-free','Vegan'],s:580},
+{id:15,n:'Pore Smoothing Serum',c:'Serums',p:30,r:4.4,t:['Oily','Combination','Normal'],k:['Acne','Uneven skin tone'],f:['Fragrance-free'],s:640},
+{id:16,n:'Oat Comfort Mask',c:'Face Masks',p:32,r:4.5,t:['Sensitive','Dry','Normal'],k:['Dryness','Dullness'],f:['Fragrance-free','Vegan'],s:520}
+];
+const CATS=['Cleansers','Moisturizers','Sunscreens','Serums','Face Masks','Wellness Products'];
+const OPT={age:['Under 20','20–29','30–39','40+'],type:['Oily','Dry','Combination','Normal','Sensitive'],concern:['Acne','Pigmentation','Dryness','Uneven skin tone','Dullness'],cat:['Any',...CATS],budget:['Under $25','$25–40','Any budget'],pref:['Fragrance-free','Vegan']};
+const BUD={'Under $25':25,'$25–40':40,'Any budget':1e9};
+const $=s=>document.querySelector(s);
+let cart={},wish=new Set(),prof=null,lastOrder=null;
+try{cart=JSON.parse(localStorage.getItem('gc-cart')||'{}');wish=new Set(JSON.parse(localStorage.getItem('gc-wish')||'[]'));prof=JSON.parse(localStorage.getItem('gc-prof')||'null')}catch(e){}
+const save=()=>{try{localStorage.setItem('gc-cart',JSON.stringify(cart));localStorage.setItem('gc-wish',JSON.stringify([...wish]));localStorage.setItem('gc-prof',JSON.stringify(prof))}catch(e){}};
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('show');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('show'),1800)};
+const productImages={
+1:'gentle_gel_cleanser.svg',
+2:'cream_cleanser.svg',
+3:'barrier_moisturizer.svg',
+4:'oil_free_gel_moisturizer.svg',
+5:'daily_mineral_spf_50.svg',
+6:'sheer_fluid_spf_40.svg',
+7:'vitamin_c_serum.svg',
+8:'niacinamide_serum.svg',
+9:'hyaluronic_serum.svg',
+10:'clay_purifying_mask.svg',
+11:'overnight_hydration_mask.svg',
+12:'calming_face_mist.svg',
+13:'daily_hydrating_toner.svg',
+14:'peptide_eye_cream.svg',
+15:'pore_smoothing_serum.svg',
+16:'oat_comfort_mask.svg'
+};
+const categoryImage={Cleansers:1,Moisturizers:3,Sunscreens:5,Serums:7,'Face Masks':10,'Wellness Products':12};
+
+function productImage(p){return `<img src="/static/images/${productImages[p.id]}" alt="" loading="lazy" decoding="async">`}
+
+function card(p,why){return `<article class="card"><div class="product-image">${productImage(p)}</div>
+<div class="pr" style="margin:0"><h3>${p.n}</h3><button class="heart" data-w="${p.id}" aria-label="Toggle wishlist">${wish.has(p.id)?'♥':'♡'}</button></div>
+<div class="meta">${p.c} · ★ ${p.r}</div>${why?`<div class="why">${why}</div>`:''}
+<div class="pr"><span class="price">$${p.p}</span><button class="btn" data-a="${p.id}" style="padding:8px 16px">Add to cart</button></div></article>`}
+
+function cartSuggestion(p){return `<div class="cart-suggestion">
+<div class="cart-suggestion-image">${productImage(p)}</div>
+<div class="cart-suggestion-info"><strong>${p.n}</strong><span class="meta">$${p.p} · ★ ${p.r}</span></div>
+<button class="btn" data-a="${p.id}" aria-label="Add ${p.n} to cart">Add</button></div>`}
+
+function score(p,u){let s=0,w=[];
+if(p.t.includes(u.type)){s+=3;w.push(`suits ${u.type.toLowerCase()} skin`)}
+const m=u.concern.filter(x=>p.k.includes(x));
+if(m.length){s+=2*m.length;w.push(`targets ${m.join(' and ').toLowerCase()}`)}
+if(u.cat!=='Any'&&p.c===u.cat){s+=2;w.push(`is in your preferred category`)}
+if(u.pref.length&&u.pref.every(x=>p.f.includes(x))){s+=1.5;w.push(`is ${u.pref.join(' and ').toLowerCase()}`)}
+if(p.p<=BUD[u.budget]){s+=1;if(u.budget!=='Any budget')w.push('fits your budget')}else s-=3;
+s+=p.r/5;w.push(`rated ${p.r} by customers`);
+return{p,s,w}}
+function recommend(u){return P.map(p=>score(p,u)).filter(x=>x.p.t.includes(u.type)||x.w.length>2).sort((a,b)=>b.s-a.s).slice(0,6)}
+
+function renderRecs(){const o=$('#recOut');
+if(!prof){o.innerHTML='<h2>Recommendations</h2><p class="empty">No skin profile yet. <a href="#analysis">Take the skin analysis</a> to see your matches.</p>';return}
+const rs=recommend(prof);
+o.innerHTML=`<h2>Your skin profile</h2><p class="meta" style="margin-top:8px">${prof.type} skin · ${prof.age} · ${prof.concern.join(', ')||'no specific concerns'} · ${prof.budget}</p>
+<p class="note">Matches come from a rule-based scoring method (skin type, concerns, category, preferences, budget, rating). No machine learning model is running in this prototype. This is a cosmetic suggestion, not a medical diagnosis.</p>
+<div class="grid">${rs.map(x=>card(x.p,'Recommended because it '+x.w.join(', ')+'.')).join('')||''}</div>
+<div class="row"><a class="btn alt" href="#analysis">Retake analysis</a></div>`}
+
+function renderShop(){const q=$('#q').value.toLowerCase(),c=$('#fc').value,s=$('#fs').value;
+let l=P.filter(p=>(!c||p.c===c)&&(!q||(p.n+p.c).toLowerCase().includes(q)));
+if(s==='asc')l.sort((a,b)=>a.p-b.p);if(s==='desc')l.sort((a,b)=>b.p-a.p);if(s==='rate')l.sort((a,b)=>b.r-a.r);
+$('#shopGrid').innerHTML=l.map(p=>card(p)).join('')||'<p class="empty">No products match. Clear the search or pick another category.</p>'}
+
+function renderCart(){const ids=Object.keys(cart);let t=0,n=0;
+$('#items').innerHTML=ids.length?ids.map(i=>{const p=P.find(x=>x.id==i),q=cart[i];t+=p.p*q;n+=q;return `<div class="li"><div>${p.n}<div class="meta">$${p.p}</div></div><div><button data-m="${i}" aria-label="Remove one">−</button> ${q} <button data-a="${i}" aria-label="Add one">+</button></div></div>`}).join(''):`<div class="empty-cart"><p class="empty">Your cart is empty.</p><p class="meta">Customer favorites to help you get started:</p><div class="cart-suggestions">${P.slice().sort((a,b)=>b.s-a.s).slice(0,3).map(cartSuggestion).join('')}</div></div>`;
+$('#total').textContent='$'+t;$('#cc').textContent=n;$('#wc').textContent=wish.size;$('#checkout').disabled=!ids.length;save()}
+
+function showCartContents(){ $('#drawerTitle').textContent='Your cart';$('#items').hidden=false;$('#cartSummary').hidden=false;$('#paymentStep').hidden=true }
+function beginDemoPayment(){
+const entries=Object.entries(cart);
+if(!entries.length)return;
+const total=entries.reduce((sum,[id,quantity])=>sum+P.find(p=>p.id==id).p*quantity,0);
+const bytes=crypto.getRandomValues(new Uint8Array(4));
+const reference='GC-DEMO-'+[...bytes].map(x=>x.toString(16).padStart(2,'0')).join('').toUpperCase();
+const qr=$('#paymentQr');
+$('#drawerTitle').textContent='Demo payment';$('#items').hidden=true;$('#cartSummary').hidden=true;$('#paymentStep').hidden=false;
+$('#paymentAmount').textContent='Total: $'+total.toFixed(2);
+$('#paymentReference').textContent='Demo order reference: '+reference;
+$('#paymentError').hidden=true;$('#completeDemo').disabled=true;qr.hidden=false;qr.removeAttribute('src');
+qr.onload=()=>{$('#completeDemo').disabled=false};
+qr.onerror=()=>{$('#paymentError').hidden=false;$('#completeDemo').disabled=true};
+qr.src='/api/demo-payment-qr/?reference='+encodeURIComponent(reference)+'&amount='+encodeURIComponent(total.toFixed(2));
+}
+
+function route(){const h=(location.hash||'#home').slice(1);const v=['home','shop','analysis','recs'].includes(h)?h:'home';
+document.querySelectorAll('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+document.querySelectorAll('nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+v));
+if(v==='recs')renderRecs();scrollTo(0,0)}
+
+document.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;
+if(t.dataset.a){cart[t.dataset.a]=(cart[t.dataset.a]||0)+1;renderCart();if(t.closest('.card'))toast('Added to cart')}
+if(t.dataset.m){const i=t.dataset.m;if(--cart[i]<=0)delete cart[i];renderCart()}
+if(t.dataset.w){const i=+t.dataset.w;wish.has(i)?wish.delete(i):wish.add(i);renderCart();renderShop();$('#best').innerHTML=P.slice().sort((a,b)=>b.s-a.s).slice(0,4).map(p=>card(p)).join('');if(location.hash==='#recs')renderRecs()}
+if(t.dataset.c){$('#fc').value=t.dataset.c;renderShop();location.hash='shop'}});
+$('#cartBtn').onclick=()=>$('#drawer').classList.add('open');
+$('#closeCart').onclick=()=>{showCartContents();$('#drawer').classList.remove('open')};
+$('#wishBtn').onclick=()=>{if(!wish.size)return toast('Your wishlist is empty');$('#q').value='';$('#fc').value='';$('#fs').value='';$('#shopGrid').innerHTML=P.filter(p=>wish.has(p.id)).map(p=>card(p)).join('');location.hash='shop';setTimeout(()=>{$('#shopGrid').innerHTML=P.filter(p=>wish.has(p.id)).map(p=>card(p)).join('');toast('Showing your wishlist')},0)};
+$('#checkout').onclick=beginDemoPayment;
+$('#cancelPayment').onclick=showCartContents;
+$('#completeDemo').onclick=()=>{cart={};showCartContents();renderCart();$('#drawer').classList.remove('open');toast('Demo order complete — no payment taken')};
+['q','fc','fs'].forEach(i=>$('#'+i).addEventListener('input',renderShop));
+
+$('#fc').innerHTML='<option value="">All categories</option>'+CATS.map(c=>`<option>${c}</option>`).join('');
+$('#cats').innerHTML=CATS.map(c=>{const count=P.filter(p=>p.c===c).length;return `<button class="card cat" data-c="${c}"><span class="cat-copy"><h3>${c}</h3><span>${count} ${count===1?'product':'products'}</span></span><img src="/static/images/${productImages[categoryImage[c]]}" alt="" loading="lazy" decoding="async"><span class="cat-arrow" aria-hidden="true">↗</span></button>`}).join('');
+$('#best').innerHTML=P.slice().sort((a,b)=>b.s-a.s).slice(0,4).map(p=>card(p)).join('');
+$('#newArrivals').innerHTML=P.slice(-4).map(p=>card(p)).join('');
+document.querySelectorAll('.chips').forEach(d=>{const n=d.dataset.n,m=d.dataset.m;d.innerHTML=OPT[n].map(o=>`<label><input type="${m?'checkbox':'radio'}" name="${n}" value="${o}">${o}</label>`).join('')});
+$('#qz').addEventListener('submit',e=>{e.preventDefault();const f=new FormData(e.target);
+const miss=['age','type','cat','budget'].filter(k=>!f.get(k));
+if(miss.length){$('#qerr').textContent='Please answer: '+miss.map(k=>({age:'age group',type:'skin type',cat:'preferred category',budget:'budget'}[k])).join(', ')+'.';return}
+$('#qerr').textContent='';prof={age:f.get('age'),type:f.get('type'),concern:f.getAll('concern'),cat:f.get('cat'),budget:f.get('budget'),pref:f.getAll('pref')};save();location.hash='recs'});
+addEventListener('hashchange',route);renderShop();renderCart();route();
+</script>
+</body>
+</html>
